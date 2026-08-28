@@ -11,9 +11,11 @@ use Spiral\Config\ConfiguratorInterface;
 use Spiral\Config\Patch\Append;
 use Spiral\Core\Container\Autowire;
 use Spiral\Core\FactoryInterface;
+use Spiral\Translator\TranslatorInterface;
 use Spiral\Translator\Views\LocaleProcessor;
 use Spiral\Twig\Config\TwigConfig;
 use Spiral\Twig\Extension\ContainerExtension;
+use Spiral\Twig\Extension\TranslatorExtension;
 use Spiral\Twig\TwigCache;
 use Spiral\Twig\TwigEngine;
 use Spiral\Views\Config\ViewsConfig;
@@ -42,6 +44,10 @@ final class TwigBootloader extends Bootloader
 
         if ($container->has(LocaleProcessor::class)) {
             $this->addProcessor(LocaleProcessor::class);
+        }
+
+        if ($container->has(TranslatorInterface::class)) {
+            $this->addExtension(TranslatorExtension::class);
         }
     }
 
