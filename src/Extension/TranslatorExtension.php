@@ -43,11 +43,12 @@ final class TranslatorExtension extends AbstractExtension
         ?string $domain = null,
         ?string $locale = null
     ): string {
-        if ($id === null) {
+        $id = (string) $id;
+        if ($id === '') {
             return '';
         }
 
-        return $this->translator->trans((string) $id, $parameters ?? [], $domain, $locale);
+        return $this->translator->trans($id, $parameters ?? [], $domain, $locale);
     }
 
     public function locale(): string
