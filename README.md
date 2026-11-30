@@ -81,6 +81,17 @@ a `trans` function and filter, and a `locale()` function:
 Arguments are `parameters`, `domain` and `locale`; all optional. A missing translation renders the
 source string with placeholders filled in.
 
+> **Note**
+> - `trans()` and `locale()` follow the translator's current locale at render time, while `[[...]]`
+>   blocks use the locale of the view context. When rendering with a context for another locale,
+>   pass it explicitly: `trans('Hello', {}, null, 'ru')`.
+> - The output is escaped. Don't apply `|raw` to a translation that takes untrusted parameters:
+>   placeholders are filled in before escaping, so `|raw` leaves them unescaped as well.
+> - With `autoRegister` enabled (the default in debug mode) every missing string is saved to the
+>   locale catalogue, so translate only static strings, not user content like `comment.body|trans`.
+> - The names `trans` and `locale` are global; another extension that registers the same name
+>   (e.g. Symfony's translation extension) silently replaces one of them.
+
 ## License:
 
 MIT License (MIT). Please see [`LICENSE`](./LICENSE) for more information. Maintained by [Spiral Scout](https://spiralscout.com).
