@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Spiral\Twig\Tests;
 
 use Spiral\Translator\TranslatorInterface;
+use Spiral\Twig\Bootloader\TwigBootloader;
+use Spiral\Twig\Extension\TranslatorExtension;
 use Spiral\Views\ViewContext;
 
 class TranslatorExtensionTest extends BaseTest
@@ -77,6 +79,13 @@ class TranslatorExtensionTest extends BaseTest
                 'obj' => $stringable,
             ]),
         );
+    }
+
+    public function testExplicitRegistrationIsNotDuplicated(): void
+    {
+        $this->getContainer()->get(TwigBootloader::class)->addExtension(TranslatorExtension::class);
+
+        $this->assertSame('Hello', $this->render("{{ 'Hello'|trans }}"));
     }
 
     private function render(string $template, array $data = []): string

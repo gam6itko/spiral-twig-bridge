@@ -45,10 +45,6 @@ final class TwigBootloader extends Bootloader
         if ($container->has(LocaleProcessor::class)) {
             $this->addProcessor(LocaleProcessor::class);
         }
-
-        if ($container->has(TranslatorInterface::class)) {
-            $this->addExtension(TranslatorExtension::class);
-        }
     }
 
     public function setOption(string $key, mixed $value): void
@@ -69,15 +65,24 @@ final class TwigBootloader extends Bootloader
     private function twigEngine(
         TwigConfig $config,
         ViewsConfig $viewConfig,
-        FactoryInterface $factory
+        FactoryInterface $factory,
+        ContainerInterface $container
     ): TwigEngine {
         $extensions = [];
+        $hasTranslator = false;
         foreach ($config->getExtensions() as $extension) {
             if ($extension instanceof Autowire) {
                 $extension = $extension->resolve($factory);
             }
 
+            $hasTranslator = $hasTranslator || $extension instanceof TranslatorExtension;
             $extensions[] = $extension;
+        }
+
+        // Added here, not in `init()`: only the final list shows whether the app registered it itself,
+        // and Twig refuses the same extension class twice.
+        if (!$hasTranslator && $container->has(TranslatorInterface::class)) {
+            $extensions[] = $factory->make(TranslatorExtension::class);
         }
 
         $processors = [];
