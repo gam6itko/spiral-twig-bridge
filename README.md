@@ -90,6 +90,8 @@ translation renders the source string with placeholders filled in.
 >   placeholders are filled in before escaping, so `|raw` leaves them unescaped as well.
 > - With `autoRegister` enabled (the default in debug mode) every missing string is saved to the
 >   locale catalogue, so translate only static strings, not user content like `comment.body|trans`.
+> - `i18n:index` scans PHP code only, so `trans` strings from templates reach the catalogue only
+>   through `autoRegister` when the page renders.
 > - If your own extension defines `trans` or `locale`, it takes precedence over the bundled one.
 
 ## License:
