@@ -35,7 +35,7 @@ final class TranslatorExtension extends AbstractExtension
     }
 
     /**
-     * @param array<string, mixed>|null $parameters values for `{name}` placeholders
+     * @param array<array-key, mixed>|null $parameters values for `{name}` placeholders
      */
     public function trans(
         string|\Stringable|null $id,

@@ -78,8 +78,9 @@ a `trans` function and filter, and a `locale()` function:
 <html lang="{{ locale() }}">
 ```
 
-Arguments are `parameters`, `domain` and `locale`; all optional. A missing translation renders the
-source string with placeholders filled in.
+Arguments are `parameters`, `domain` and `locale`; all optional. Without a domain the translator's
+default one (`messages`) is used, not the per-view `view-*` domain of `[[...]]` blocks. A missing
+translation renders the source string with placeholders filled in.
 
 > **Note**
 > - `trans()` and `locale()` follow the translator's current locale at render time, while `[[...]]`
