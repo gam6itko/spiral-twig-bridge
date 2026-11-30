@@ -7,6 +7,8 @@ namespace Spiral\Twig\Tests;
 use Spiral\Translator\TranslatorInterface;
 use Spiral\Twig\Bootloader\TwigBootloader;
 use Spiral\Twig\Extension\TranslatorExtension;
+use Twig\Extension\AbstractExtension;
+use Twig\TwigFunction;
 use Spiral\Views\ViewContext;
 
 class TranslatorExtensionTest extends BaseTest
@@ -86,6 +88,20 @@ class TranslatorExtensionTest extends BaseTest
         $this->getContainer()->get(TwigBootloader::class)->addExtension(TranslatorExtension::class);
 
         $this->assertSame('Hello', $this->render("{{ 'Hello'|trans }}"));
+    }
+
+    public function testAppExtensionWinsNameClash(): void
+    {
+        $this->getContainer()->get(TwigBootloader::class)->addExtension(
+            new class () extends AbstractExtension {
+                public function getFunctions(): array
+                {
+                    return [new TwigFunction('locale', static fn (): string => 'app')];
+                }
+            }
+        );
+
+        $this->assertSame('app', $this->render('{{ locale() }}'));
     }
 
     private function render(string $template, array $data = []): string

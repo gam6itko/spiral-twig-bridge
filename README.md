@@ -89,8 +89,7 @@ source string with placeholders filled in.
 >   placeholders are filled in before escaping, so `|raw` leaves them unescaped as well.
 > - With `autoRegister` enabled (the default in debug mode) every missing string is saved to the
 >   locale catalogue, so translate only static strings, not user content like `comment.body|trans`.
-> - The names `trans` and `locale` are global; another extension that registers the same name
->   (e.g. Symfony's translation extension) silently replaces one of them.
+> - If your own extension defines `trans` or `locale`, it takes precedence over the bundled one.
 
 ## License:
 

@@ -80,9 +80,10 @@ final class TwigBootloader extends Bootloader
         }
 
         // Added here, not in `init()`: only the final list shows whether the app registered it itself,
-        // and Twig refuses the same extension class twice.
+        // and Twig refuses the same extension class twice. Prepended because Twig lets the last
+        // registered extension win a name clash, and the app's own `trans`/`locale` must keep working.
         if (!$hasTranslator && $container->has(TranslatorInterface::class)) {
-            $extensions[] = $factory->make(TranslatorExtension::class);
+            \array_unshift($extensions, $factory->make(TranslatorExtension::class));
         }
 
         $processors = [];
