@@ -67,6 +67,20 @@ class TwigExtensionBootloader extends Bootloader
 > **Note**
 > Following methods are available `setOption`, `addExtension`, `addProcessor`.
 
+## Translation
+
+When `Spiral\Translator\TranslatorInterface` is bound (e.g. via `I18nBootloader`), templates get
+a `trans` function and filter, and a `locale()` function:
+
+```twig
+{{ trans('Hello {name}', {name: user.name}) }}
+{{ 'Hello {name}'|trans({name: user.name}, 'domain', 'ru') }}
+<html lang="{{ locale() }}">
+```
+
+Arguments are `parameters`, `domain` and `locale`; all optional. A missing translation renders the
+source string with placeholders filled in.
+
 ## License:
 
 MIT License (MIT). Please see [`LICENSE`](./LICENSE) for more information. Maintained by [Spiral Scout](https://spiralscout.com).

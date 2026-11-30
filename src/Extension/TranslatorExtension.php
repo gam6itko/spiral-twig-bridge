@@ -10,12 +10,7 @@ use Twig\TwigFilter;
 use Twig\TwigFunction;
 
 /**
- * Exposes the Spiral translator to Twig templates as a `trans` function/filter and a
- * `locale` function.
- *
- * Placeholders are interpolated with `{name}` braces, matching Spiral's translator, and an
- * optional domain may be passed to route the message into a specific bundle. A missing
- * translation falls back to the source string, so the English source doubles as the key.
+ * Exposes the Spiral translator to templates: `trans` function and filter, `locale()` function.
  */
 final class TranslatorExtension extends AbstractExtension
 {
@@ -40,16 +35,21 @@ final class TranslatorExtension extends AbstractExtension
     }
 
     /**
-     * @param array<string, mixed> $parameters `{name}` placeholders to interpolate
+     * @param array<string, mixed> $parameters values for `{name}` placeholders
      */
-    public function trans(string $id, array $parameters = [], ?string $domain = null): string
-    {
-        return $this->translator->trans($id, $parameters, $domain);
+    public function trans(
+        string|\Stringable|null $id,
+        array $parameters = [],
+        ?string $domain = null,
+        ?string $locale = null
+    ): string {
+        if ($id === null) {
+            return '';
+        }
+
+        return $this->translator->trans((string) $id, $parameters, $domain, $locale);
     }
 
-    /**
-     * Currently active locale (e.g. for a language switcher's active state).
-     */
     public function locale(): string
     {
         return $this->translator->getLocale();
