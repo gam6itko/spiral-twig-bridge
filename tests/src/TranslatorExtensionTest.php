@@ -18,6 +18,14 @@ class TranslatorExtensionTest extends BaseTest
         ];
     }
 
+    protected function setUp(): void
+    {
+        // I18nBootloader caches the list of locale directories here; a stale list hides new fixtures.
+        @\unlink($this->rootDirectory() . '/runtime/cache/i18n.locales.php');
+
+        parent::setUp();
+    }
+
     public function testMissingTranslationFallsBackToSource(): void
     {
         $this->assertSame(
@@ -63,8 +71,8 @@ class TranslatorExtensionTest extends BaseTest
         };
 
         $this->assertSame(
-            '|Hello World',
-            $this->render("{{ nothing|trans }}|{{ obj|trans({name: 'World'}) }}", [
+            '|Hello World|Hello {name}',
+            $this->render("{{ nothing|trans }}|{{ obj|trans({name: 'World'}) }}|{{ obj|trans(nothing) }}", [
                 'nothing' => null,
                 'obj' => $stringable,
             ]),

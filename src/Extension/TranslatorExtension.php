@@ -35,11 +35,11 @@ final class TranslatorExtension extends AbstractExtension
     }
 
     /**
-     * @param array<string, mixed> $parameters values for `{name}` placeholders
+     * @param array<string, mixed>|null $parameters values for `{name}` placeholders
      */
     public function trans(
         string|\Stringable|null $id,
-        array $parameters = [],
+        ?array $parameters = [],
         ?string $domain = null,
         ?string $locale = null
     ): string {
@@ -47,7 +47,7 @@ final class TranslatorExtension extends AbstractExtension
             return '';
         }
 
-        return $this->translator->trans((string) $id, $parameters, $domain, $locale);
+        return $this->translator->trans((string) $id, $parameters ?? [], $domain, $locale);
     }
 
     public function locale(): string
